@@ -3,4 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 artifacts/_cache/
 fake_job_postings.csv
-cleaned_job_postings.csv
+cleaned_job_postings.csv*.code-workspace
