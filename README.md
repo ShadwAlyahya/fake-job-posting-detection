@@ -198,6 +198,9 @@ fake-job-posting-detection/
 └── artifacts/
     ├── test_results.csv          # test metrics table
     └── fake_job_models.joblib    # trained models and thresholds
+
+
+
 Running the notebook also creates `artifacts/cleaned_job_postings.csv` (about `47 MB`, the cleaned feature table). It is not uploaded to GitHub (see `.gitignore`) and is regenerated every time the notebook is run.
 
 ## 13. How to Run
