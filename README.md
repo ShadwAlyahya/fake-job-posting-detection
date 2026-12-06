@@ -6,7 +6,7 @@
 ## Team Members
 | Name | Student ID |
 | :--- | :--- |
-| Shadw Fahad Alyahya | `431201410` |
+| Shadw Alyahya | `431201410` |
 | Joud Alhoshani | `431201376` |
 | Razan Alrasheed | `431217653` |
 | Reema Alresheedi | `431201382` |
