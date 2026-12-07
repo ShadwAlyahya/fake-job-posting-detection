@@ -1,7 +1,7 @@
 # Fake Job Posting Detection Using Machine Learning
 
 **Course:** CS432 – Artificial Intelligence  
-**Instructor:** Arwa Khalid Alqusaibi
+**Instructor:** Arwa Khalid Alsaqabi
 
 ## Team Members
 | Name | Student ID |
