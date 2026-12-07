@@ -1,12 +1,12 @@
 # Fake Job Posting Detection Using Machine Learning
 
 **Course:** CS432 – Artificial Intelligence  
-**Instructor:** Arwa Abdulaziz Almarzoqi
+**Instructor:** Arwa Khalid Alqusaibi
 
 ## Team Members
 | Name | Student ID |
 | :--- | :--- |
-| Shadw Alyahya | `431201410` |
+| Shadw Fahad Alyahya | `431201410` |
 | Joud Alhoshani | `431201376` |
 | Razan Alrasheed | `431217653` |
 | Reema Alresheedi | `431201382` |
@@ -20,11 +20,11 @@ We used the public EMSCAD Fake Job Postings dataset from Kaggle and compared thr
 Everything (exploration, cleaning, modelling, evaluation) is in one notebook: `Fake_Job_Detection.ipynb`.
 
 ## 2. Dataset
-* **Source:** Kaggle – Real / Fake Job Posting Prediction (EMSCAD) (`shivamb/real-or-fake-fake-jobposting-prediction`)
-* **Kaggle Link:** https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction
-* **Size:** `17,880` postings, `18` columns (`17,599` after removing duplicates)
-* **Target:** `fraudulent` (`0` = legitimate, `1` = fraudulent)
-* **Problem type:** binary classification
+- **Source:** Kaggle – Real / Fake Job Posting Prediction (EMSCAD) (`shivamb/real-or-fake-fake-jobposting-prediction`)
+- **Kaggle Link:** https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction
+- **Size:** `17,880` postings, `18` columns (`17,599` after removing duplicates)
+- **Target:** `fraudulent` (`0` = legitimate, `1` = fraudulent)
+- **Problem type:** binary classification
 
 | Type | Columns |
 | :--- | :--- |
@@ -61,17 +61,17 @@ Postings without a company profile are about nine times more likely to be fraudu
 
 ### Metadata and Fraud Rate
 The dashed line is the overall fraud rate (about `4.8%`).
-* Postings without a company logo have a fraud rate of about `16%`, compared to about `2%` with a logo.
-* Postings without screening questions (about `6.8%`) are riskier than those with them (about `2.8%`).
-* Telecommuting postings have a higher fraud rate (about `8.3%`) than on-site ones (about `4.7%`).
-* The rate also changes with employment type (part-time is highest), required experience, and country (`US` is above average, Canada, India and the UK are well below).
+- Postings without a company logo have a fraud rate of about `16%`, compared to about `2%` with a logo.
+- Postings without screening questions (about `6.8%`) are riskier than those with them (about `2.8%`).
+- Telecommuting postings have a higher fraud rate (about `8.3%`) than on-site ones (about `4.7%`).
+- The rate also changes with employment type (part-time is highest), required experience, and country (`US` is above average, Canada, India and the UK are well below).
 
 ### Text Length
 Fraudulent postings tend to be shorter: the median length is about `1,656` characters, against about `2,560` for legitimate ones.
 
 ## 4. Data Cleaning and Missing-Value Handling
-* **Duplicates:** We found `281` duplicated postings (ignoring `job_id`) and removed them before splitting the data, so that the same advertisement cannot appear in both the training and the test set. None of the duplicate groups had conflicting labels. After this step the fraud rate is `4.86%`.
-* **Missing values:** We did not drop any rows, because that would remove a large part of the data and many of the few fraud examples. Each type of column is handled differently:
+- **Duplicates:** We found `281` duplicated postings (ignoring `job_id`) and removed them before splitting the data, so that the same advertisement cannot appear in both the training and the test set. None of the duplicate groups had conflicting labels. After this step the fraud rate is `4.86%`.
+- **Missing values:** We did not drop any rows, because that would remove a large part of the data and many of the few fraud examples. Each type of column is handled differently:
 
 | Column(s) | What we did | Why |
 | :--- | :--- | :--- |
@@ -83,8 +83,8 @@ Fraudulent postings tend to be shorter: the median length is about `1,656` chara
 | `telecommuting`, `has_company_logo`, `has_questions` | Nothing needed | No missing values |
 | `job_id` | Removed | Only an identifier |
 
-* **Text cleaning:** The placeholders `#URL_…#`, `#EMAIL_…#` and `#PHONE_…#` are turned into the tokens `urltoken`, `emailtoken` and `phonetoken` (their presence matters, the random code inside does not). HTML tags and special characters are removed and the text is converted to lower case.
-* **Extra features:** From the raw text we also compute the text length and word count, the ratio of capital letters, the number of exclamation marks, and the number of URL / e-mail / phone placeholders. After this step we have `26` columns (`19` numeric, `6` categorical, `1` text).
+- **Text cleaning:** The placeholders `#URL_…#`, `#EMAIL_…#` and `#PHONE_…#` are turned into the tokens `urltoken`, `emailtoken` and `phonetoken` (their presence matters, the random code inside does not). HTML tags and special characters are removed and the text is converted to lower case.
+- **Extra features:** From the raw text we also compute the text length and word count, the ratio of capital letters, the number of exclamation marks, and the number of URL / e-mail / phone placeholders. After this step we have `26` columns (`19` numeric, `6` categorical, `1` text).
 
 ## 5. Preprocessing and Train/Test Split
 The data is split `80/20` with stratification (`random seed 42`):
@@ -135,7 +135,7 @@ We used grid search with the same `5` stratified folds and tuned the regularisat
 For the SVM the best value is at the edge of the grid we tried, so a larger `C` might help slightly, but the curve is already almost flat there.
 
 ### Decision Threshold
-We also looked for the threshold that maximises F1, using out-of-fold predictions on the training set only. This gave `0.60` for Logistic Regression and `0.11` for the SVM.
+We also searched for the threshold that maximises F1 using out-of-fold (`cross_val_predict`) predictions on the training set only (optimising the decision threshold rather than calibrating probabilities). This gave `0.60` for Logistic Regression and `0.11` for the SVM.
 
 ## 8. Results on the Test Set
 Final evaluation on the `3,520` test postings (`171` fraudulent). We report both the default threshold and the tuned one.
@@ -147,11 +147,11 @@ Final evaluation on the `3,520` test postings (`171` fraudulent). We report both
 | Linear SVM | default | `0.9470` | `0.8363` | `0.8882` | `0.8847` | `0.9898` | `0.9416` | `0.9929` |
 | Linear SVM | tuned (`0.11`) | `0.9444` | `0.7953` | `0.8635` | `0.8606` | `0.9878` | `0.9416` | `0.9929` |
 
-The confusion matrices use the tuned thresholds. Logistic Regression finds `141` of the `171` frauds and raises `11` false alarms; the SVM finds `136` and raises `8`.
+The confusion matrices use the tuned thresholds: **Logistic Regression** (tuned) finds `141` of the `171` frauds and raises `11` false alarms (false positives); **Linear SVM** (tuned) finds `136` and raises `8` false alarms.
 
 What we take from these results:
 * Both models rank fraudulent postings far above legitimate ones (PR-AUC about `0.94`, ROC-AUC about `0.99`), and they are practically tied.
-* On F1, the SVM with the default threshold is best (`0.888`). With the tuned threshold, Logistic Regression reaches `0.873`.
+* Across all four configurations, **Linear SVM** with the default threshold achieves the highest F1 (`0.888`), while among the threshold-tuned variants **Logistic Regression** achieves the highest F1 (`0.873`).
 * Changing the threshold gave Logistic Regression a better balance (precision up from `0.87` to `0.93`, recall down from `0.85` to `0.82`) but it made the SVM slightly worse (F1 from `0.888` to `0.864`). With only `685` fraud examples in the training set, the best threshold is noisy, so we do not claim that tuning it is a reliable improvement. In practice the threshold is a choice about how many scams a platform wants to catch versus how many false alarms it can review.
 * Accuracy is about `99%` for all variants, but it is not very informative here because of the imbalance.
 
@@ -170,22 +170,22 @@ These are the coefficients of the Logistic Regression model:
 * Legitimate postings are linked to business vocabulary (`client`, `commission`, `payroll`) and to some industries (`Internet`, `Education Management`, `Restaurants`).
 * Some features are clearly specific to this dataset and not general fraud signals. For example `accion`, `timejob` and `accion story` probably come from one recurring posting campaign, and `country_GR` (Greece) is a strong "legitimate" signal only because of how the data was collected. This means the model has partly learned the quirks of this dataset, so it may not work as well on another job board.
 
-**Error analysis (Logistic Regression, tuned threshold):** `30` fraudulent postings were missed and `11` legitimate ones were flagged. The missed ones are mostly generic, normal-looking jobs (for example `"Writers"`, `"HES Manager"`, `"Final Expense Agent"`) with no obvious red flags, and none of them has a company profile. The false alarms are also generic, high-volume roles (customer service, bookkeeper, sales representative), which are exactly the kind of jobs scammers imitate. These cases are hard even for a person, so a real system should send borderline postings to a human moderator instead of deleting them automatically.
+**Error analysis (Logistic Regression, tuned threshold):** `30` fraudulent postings were missed and `11` legitimate ones were flagged (false positives). The missed ones are mostly generic, normal-looking jobs (for example `"Writers"`, `"HES Manager"`, `"Final Expense Agent"`) with no obvious red flags, and none of them has a company profile. The false alarms are also generic, high-volume roles (customer service, bookkeeper, sales representative), which are exactly the kind of jobs scammers imitate. These cases are hard even for a person, so a real system should send borderline postings to a human moderator instead of deleting them automatically.
 
 ## 10. Ethical Considerations and Social Implications
-* **Data:** We only used public job advertisements. The dataset contains no personal data about applicants and contact details are anonymised, so no sensitive private data is used without consent. The dataset is cited below.
-* **Positive impact:** A system like this can protect job seekers (especially fresh graduates and unemployed people) from identity theft and fee scams, reduce the manual work of moderators, and increase trust in online job platforms.
-* **Risks:**
-  * **False positives hurt real employers:** The model learned that missing information (no logo, no company profile) is suspicious, so small companies with short postings may be flagged unfairly. Flagged postings should be reviewed by a person, not removed automatically.
-  * **Possible bias:** The model uses features such as country and industry. Fraud rates differ by country in the training data, so legitimate postings from some regions could be flagged more often. A fairness check by region and industry would be needed before real use.
-  * **Scammers adapt:** Once they know what is detected, they change their wording (the postings we missed are already the more ordinary-looking ones), so the model would need regular re-training with new labelled data.
-  * **Transparency:** Using an interpretable model lets a platform explain why a posting was flagged, which is important if an employer wants to appeal.
-  * **Dataset limits:** The data is mostly English and comes from one job board and one period of time.
+- **Data:** We only used public job advertisements. The dataset contains no personal data about applicants and contact details are anonymised, so no sensitive private data is used without consent. The dataset is cited below.
+- **Positive impact:** A system like this can protect job seekers (especially fresh graduates and unemployed people) from identity theft and fee scams, reduce the manual work of moderators, and increase trust in online job platforms.
+- **Risks:**
+  - **False positives hurt real employers:** The model learned that missing information (no logo, no company profile) is suspicious, so small companies with short postings may be flagged unfairly. Flagged postings should be reviewed by a person, not removed automatically.
+  - **Possible bias:** The model uses features such as country and industry. Fraud rates differ by country in the training data, so legitimate postings from some regions could be flagged more often. A fairness check by region and industry would be needed before real use.
+  - **Scammers adapt:** Once they know what is detected, they change their wording (the postings we missed are already the more ordinary-looking ones), so the model would need regular re-training with new labelled data.
+  - **Transparency:** Using an interpretable model lets a platform explain why a posting was flagged, which is important if an employer wants to appeal.
+  - **Dataset limits:** The data is mostly English and comes from one job board and one period of time.
 
 ## 11. Limitations and Future Work
-* All results are for this one dataset, and some of the learned features are specific to it.
-* The test set has only `171` fraudulent postings, so the test metrics have a fairly wide uncertainty (a difference of a few postings changes recall by about `1–2` points).
-* We did not try transformer models, which could understand the meaning of the text better than TF-IDF. This is the most natural next step, together with multilingual data, a fairness audit, and probability calibration.
+- All results are for this one dataset, and some of the learned features are specific to it.
+- The test set has only `171` fraudulent postings, so the test metrics have a fairly wide uncertainty (a difference of a few postings changes recall by about `1–2` points).
+- We did not try transformer models, which could understand the meaning of the text better than TF-IDF. This is the most natural next step, together with multilingual data, a fairness audit, and probability calibration.
 
 ## 12. Repository Structure
 ```text
@@ -199,8 +199,6 @@ fake-job-posting-detection/
     ├── test_results.csv          # test metrics table
     └── fake_job_models.joblib    # trained models and thresholds
 ```
-Running the notebook also creates `artifacts/cleaned_job_postings.csv` (about `47 MB`, the cleaned feature table). It is not uploaded to GitHub (see `.gitignore`) and is regenerated every time the notebook is run.
-
 ## 13. How to Run
 1. Clone the repository and install the libraries (we used a virtual environment):
 git clone https://github.com/ShadwAlyahya/fake-job-posting-detection.git
